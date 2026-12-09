@@ -9,5 +9,38 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175027-1C17-AnzisSchurVanishingQuasipolynomial58",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every partition $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$, do there exist positive integers $k,N$ and polynomials $f_0,\\ldots,f_{N-1}\\in\\mathbb Z[X]$, all depending only on $\\lambda$, such that for every prime power $q$,\n\n$$\n\\Pr_{\\mathbb F_q}(s_\\lambda\\mapsto 0)=\\frac{f_{q\\bmod N}(q)}{q^k}\\,?\n$$\n\nThe numerator is the value at $q$ of the quasipolynomial on $\\mathbb Z$ defined by $f(n)=f_i(n)$ for $n\\equiv i\\pmod N$, with $0\\le i<N$.",
+          "title": "Anzis et al. Conjecture 5.8 on quasipolynomial numerators of Schur vanishing probabilities",
+          "value": "The conjecture asks whether, for a fixed shape, finitely many integer polynomials suffice to describe the exact vanishing probability over every finite field. The examples in §5.3 show why the size of the field modulo a period can matter."
+        },
+        "zh": {
+          "statement": "对每个分拆 $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$，是否存在仅依赖于 $\\lambda$ 的正整数 $k,N$ 和多项式 $f_0,\\ldots,f_{N-1}\\in\\mathbb Z[X]$，使得对每个素数幂 $q$ 都有\n\n$$\n\\Pr_{\\mathbb F_q}(s_\\lambda\\mapsto 0)=\\frac{f_{q\\bmod N}(q)}{q^k}\\,?\n$$\n\n分子是定义在 $\\mathbb Z$ 上的拟多项式在 $q$ 处的值。对 $0\\le i<N$，当 $n\\equiv i\\pmod N$ 时取 $f(n)=f_i(n)$。",
+          "title": "Schur 函数零值概率的拟多项式分子（Anzis 等人猜想 5.8）",
+          "value": "该猜想询问，固定分拆形状后，有限多个整数系数多项式能否描述所有有限域上的精确零值概率。第 5.3 节的例子表明，有限域的大小在某个周期下的余数可能影响公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ben Anzis",
+          "Shuli Chen",
+          "Yibo Gao",
+          "Jesse Kim",
+          "Zhaoqi Li",
+          "Rebecca Patrias"
+        ],
+        "locator": "§5.3, Conjecture 5.8, printed and PDF p. 14. The definition of quasi-polynomial is at the foot of p. 13.",
+        "path": "README.md",
+        "prior_credit": "Anzis, Chen, Gao, Kim, Li, and Patrias pose the general conjecture. They prove a parity-dependent formula for (4,4,2,2) in Proposition 5.6 and report residue-class formulas for (4,4,3,3) and (4,4,3,2) in Remark 5.7. The supplied sources leave the full conjecture unresolved.",
+        "revision": "c86929b479a95701528493d54831979e7fada07d",
+        "sha256": "091c0a1db51551f02e2b8858e94b9c12ee2e7911273d529a92d4cbdcb09a0c19"
+      },
+      "state": "preparing",
+      "target_digest": "8c0ce1e310938bbe01f1f568e2ed28083006a064c721743486daea926dbc49b5"
+    }
+  }
 }
