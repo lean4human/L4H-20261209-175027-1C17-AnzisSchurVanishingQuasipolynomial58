@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The partition is nonempty, with $\\lambda_1\\ge\\cdots\\ge\\lambda_r>0$.",
+      "id": "partition-domain",
+      "lean_fragment": "  ∀ (r : ℕ) (hr : 0 < r) (parts : Fin r → ℕ),\n    (∀ i, 0 < parts i) → Antitone parts →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $m=\\lambda_1+r-1$. In the Jacobi–Trudi expression $s_\\lambda=\\det(h_{\\lambda_i-i+j})_{1\\le i,j\\le r}$, the $h_t$ for $t>0$ are the complete homogeneous generators of the ring of symmetric functions over $\\mathbb Z$. Specialize $h_1,\\ldots,h_m$ independently and uniformly to $a_1,\\ldots,a_m\\in\\mathbb F_q$, with $a_0=1$ and $a_t=0$ for $t<0$.",
+      "id": "jacobi-trudi-specialization",
+      "lean_fragment": "def AnzisSchur58.coefficient {F : Type u} [Field F] {m : ℕ}\n    (values : Fin m → F) (j : ℤ) : F :=\n  if j = 0 then 1\n  else if hj : 0 < j ∧ j.toNat - 1 < m then\n    values ⟨j.toNat - 1, hj.2⟩\n  else 0\n\nnoncomputable def AnzisSchur58.jacobiTrudiDet {F : Type u} [Field F] {r m : ℕ}\n    (parts : Fin r → ℕ) (values : Fin m → F) : F :=\n  Matrix.det (Matrix.of fun i j : Fin r =>\n    AnzisSchur58.coefficient values ((parts i : ℤ) - (i.val : ℤ) + (j.val : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Specialize $h_1,\\ldots,h_m$ independently and uniformly to $a_1,\\ldots,a_m\\in\\mathbb F_q$, with $a_0=1$ and $a_t=0$ for $t<0$. Thus\n\n$$\n\\Pr_{\\mathbb F_q}(s_\\lambda\\mapsto 0)=q^{-m}\\,\\#\\bigl\\{a\\in\\mathbb F_q^m:\\det(a_{\\lambda_i-i+j})_{1\\le i,j\\le r}=0\\bigr\\}.\n$$\n\nThis is the probability under a uniformly random specialization of the algebra generators relevant to $s_\\lambda$.",
+      "id": "sample-space-and-count",
+      "lean_fragment": "  exact (Finset.univ.filter fun values : Fin m → F =>\n    AnzisSchur58.jacobiTrudiDet parts values = 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every partition $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$, do there exist positive integers $k,N$ and polynomials $f_0,\\ldots,f_{N-1}\\in\\mathbb Z[X]$, all depending only on $\\lambda$, such that for every prime power $q$,",
+      "id": "uniform-witnesses",
+      "lean_fragment": "    ∃ (k period : ℕ) (hperiod : 0 < period) (pieces : Fin period → Polynomial ℤ),\n      0 < k ∧\n        ∀ (F : Type u) [Field F] [Fintype F],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The numerator is the value at $q$ of the quasipolynomial on $\\mathbb Z$ defined by $f(n)=f_i(n)$ for $n\\equiv i\\pmod N$, with $0\\le i<N$.",
+      "id": "residue-class-pieces",
+      "lean_fragment": "          let residue : Fin period := ⟨q % period, Nat.mod_lt q hperiod⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Pr_{\\mathbb F_q}(s_\\lambda\\mapsto 0)=\\frac{f_{q\\bmod N}(q)}{q^k}\\,?\n$$",
+      "id": "probability-identity",
+      "lean_fragment": "          let q := Fintype.card F\n          let m := parts ⟨0, hr⟩ + r - 1\n          let residue : Fin period := ⟨q % period, Nat.mod_lt q hperiod⟩\n          (AnzisSchur58.zeroCount F parts m : ℤ) * (q : ℤ) ^ k =\n            (pieces residue).eval (q : ℤ) * (q : ℤ) ^ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c86929b479a95701528493d54831979e7fada07d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the full conjecture as an integer equality involving a Jacobi–Trudi determinant zero count and one family of residue-class polynomials per nonempty partition.",
+      "credit": "Ben Anzis, Shuli Chen, Yibo Gao, Jesse Kim, Zhaoqi Li and Rebecca Patrias state Conjecture 5.8 in arXiv:1611.00216v1. Proposition 5.6 and Remark 5.7 give formulas for three specified shapes.",
+      "motivation": "The examples in Section 5.3 show that the exact Schur vanishing probability can depend on the congruence class of the finite field size.",
+      "statement": "For every partition $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$, do there exist positive integers $k,N$ and polynomials $f_0,\\ldots,f_{N-1}\\in\\mathbb Z[X]$, all depending only on $\\lambda$, such that for every prime power $q$,\n\n$$\n\\Pr_{\\mathbb F_q}(s_\\lambda\\mapsto 0)=\\frac{f_{q\\bmod N}(q)}{q^k}\\,?\n$$\n\nThe numerator is the value at $q$ of the quasipolynomial on $\\mathbb Z$ defined by $f(n)=f_i(n)$ for $n\\equiv i\\pmod N$, with $0\\le i<N$.",
+      "title": "Anzis et al. Conjecture 5.8 on quasipolynomial numerators of Schur vanishing probabilities"
+    },
+    "zh": {
+      "contribution": "冻结目标用 Jacobi–Trudi 行列式的零值计数表述该猜想。对每个非空分拆，目标要求同一组余数类整系数多项式适用于所有有限域阶。",
+      "credit": "Ben Anzis、Shuli Chen、Yibo Gao、Jesse Kim、Zhaoqi Li 和 Rebecca Patrias 在 arXiv:1611.00216v1 提出猜想 5.8。命题 5.6 与注 5.7 给出三个指定形状的公式。",
+      "motivation": "论文第 5.3 节的例子表明，Schur 函数在有限域特化下的精确零值概率可能随域阶的同余类变化。",
+      "statement": "对每个分拆 $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$，是否存在仅依赖于 $\\lambda$ 的正整数 $k,N$ 和多项式 $f_0,\\ldots,f_{N-1}\\in\\mathbb Z[X]$，使得对每个素数幂 $q$ 都有\n\n$$\n\\Pr_{\\mathbb F_q}(s_\\lambda\\mapsto 0)=\\frac{f_{q\\bmod N}(q)}{q^k}\\,?\n$$\n\n分子是定义在 $\\mathbb Z$ 上的拟多项式在 $q$ 处的值。对 $0\\le i<N$，当 $n\\equiv i\\pmod N$ 时取 $f(n)=f_i(n)$。",
+      "title": "Schur 函数零值概率的拟多项式分子（Anzis 等人猜想 5.8）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175027-1C17-AnzisSchurVanishingQuasipolynomial58",
+  "review_scope": {
+    "boundary_cases": "Length one and tied parts are admitted. Index zero specializes to one and each negative index to zero. Period one has one piece. Every finite field has order at least two, so the denominator stays positive.",
+    "correspondence": {
+      "conclusion": "For each partition, a single positive exponent and positive modulus with one integer polynomial per residue class give the stated probability at every finite field order.",
+      "correspondence": "The specialized determinant gives a count C among q^m assignments. Multiplying the probability equality by q^(m+k) gives the Lean integer equality. Division by the same positive factor recovers the probability equality.",
+      "definitions": "Section 2 on pages 3–4 defines the partition and Jacobi–Trudi specialization. The final paragraph of page 13 requires integer polynomial pieces for a positive modulus and defines their values on all integers.",
+      "hypotheses": "The part sequence is nonempty, positive and weakly decreasing. The field is finite. The complete homogeneous generators in range receive independent uniform values.",
+      "reviewer": "site-review-8YkTwZ3FzbbHGtiMVRSulGbmfRmG-Z9GNHe79ZQSfEg",
+      "scope": "The target states the affirmative content of Conjecture 5.8 for all partitions in the paper’s domain. Theorem 5.5 gives an asymptotic and Section 5.3 gives exact formulas for specified shapes.",
+      "source_statement": "Conjecture 5.8 in Section 5.3 on printed and PDF page 14 of arXiv:1611.00216v1 asks for a quasipolynomial numerator divided by a positive power of the field order for a fixed partition."
+    },
+    "dependencies": "The formulation uses the Jacobi–Trudi identity and random specialization in Section 2, the prime-power classification of finite field orders, and Mathlib definitions of determinants, finite counts and polynomial evaluation.",
+    "domains": "Positive parts are natural numbers indexed by Fin r. Entry indices and polynomial coefficients are integers. Finite fields range over arbitrary characteristic and positive extension degree. A field isomorphism transports every assignment and its determinant.",
+    "nonvacuity": "The partition (1) over the field of two elements is an admitted instance. The tuple space contains the all-zero assignment and the equality prescribes an exact probability.",
+    "preparer": "site-publication-c86929b479a95701528493d54831979e7fada07d",
+    "reviewer": "site-review-8YkTwZ3FzbbHGtiMVRSulGbmfRmG-Z9GNHe79ZQSfEg",
+    "source_sha256": "091c0a1db51551f02e2b8858e94b9c12ee2e7911273d529a92d4cbdcb09a0c19",
+    "target_digest": "8c0ce1e310938bbe01f1f568e2ed28083006a064c721743486daea926dbc49b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ben Anzis",
+      "Shuli Chen",
+      "Yibo Gao",
+      "Jesse Kim",
+      "Zhaoqi Li",
+      "Rebecca Patrias"
+    ],
+    "locator": "§5.3, Conjecture 5.8, printed and PDF p. 14. The definition of quasi-polynomial is at the foot of p. 13.",
+    "path": "README.md",
+    "prior_credit": "Anzis, Chen, Gao, Kim, Li, and Patrias pose the general conjecture. They prove a parity-dependent formula for (4,4,2,2) in Proposition 5.6 and report residue-class formulas for (4,4,3,3) and (4,4,3,2) in Remark 5.7. The supplied sources leave the full conjecture unresolved.",
+    "revision": "c86929b479a95701528493d54831979e7fada07d",
+    "sha256": "091c0a1db51551f02e2b8858e94b9c12ee2e7911273d529a92d4cbdcb09a0c19"
+  },
+  "source_digest": "091c0a1db51551f02e2b8858e94b9c12ee2e7911273d529a92d4cbdcb09a0c19",
+  "sources": {
+    "README.md": {
+      "sha256": "091c0a1db51551f02e2b8858e94b9c12ee2e7911273d529a92d4cbdcb09a0c19"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Eval.Defs\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nuniverse u\n\ndef AnzisSchur58.coefficient {F : Type u} [Field F] {m : ℕ}\n    (values : Fin m → F) (j : ℤ) : F :=\n  if j = 0 then 1\n  else if hj : 0 < j ∧ j.toNat - 1 < m then\n    values ⟨j.toNat - 1, hj.2⟩\n  else 0\n\nnoncomputable def AnzisSchur58.jacobiTrudiDet {F : Type u} [Field F] {r m : ℕ}\n    (parts : Fin r → ℕ) (values : Fin m → F) : F :=\n  Matrix.det (Matrix.of fun i j : Fin r =>\n    AnzisSchur58.coefficient values ((parts i : ℤ) - (i.val : ℤ) + (j.val : ℤ)))\n\nnoncomputable def AnzisSchur58.zeroCount (F : Type u) [Field F] [Fintype F]\n    {r : ℕ} (parts : Fin r → ℕ) (m : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun values : Fin m → F =>\n    AnzisSchur58.jacobiTrudiDet parts values = 0).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r : ℕ) (hr : 0 < r) (parts : Fin r → ℕ),\n    (∀ i, 0 < parts i) → Antitone parts →\n    ∃ (k period : ℕ) (hperiod : 0 < period) (pieces : Fin period → Polynomial ℤ),\n      0 < k ∧\n        ∀ (F : Type u) [Field F] [Fintype F],\n          let q := Fintype.card F\n          let m := parts ⟨0, hr⟩ + r - 1\n          let residue : Fin period := ⟨q % period, Nat.mod_lt q hperiod⟩\n          (AnzisSchur58.zeroCount F parts m : ℤ) * (q : ℤ) ^ k =\n            (pieces residue).eval (q : ℤ) * (q : ℤ) ^ m\n",
+    "state": "preparing",
+    "target_digest": "8c0ce1e310938bbe01f1f568e2ed28083006a064c721743486daea926dbc49b5"
+  },
+  "target_id": "proposition"
+}

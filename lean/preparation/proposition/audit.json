@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length one and repeated positive parts are included. Length zero falls outside the partition convention on page 3.",
+      "clause": "partition-domain",
+      "conclusion": "Each partition induces this representation by listing its parts. Conversely their sum is a positive integer partitioned by that list.",
+      "definitions": "A function Fin r → ℕ enumerates the parts. Antitone gives the weakly decreasing order used on page 3.",
+      "dependencies": "The order of Fin r and the natural number order give the paper’s weak decrease and positive-part conditions.",
+      "hypotheses": "The positive length witness gives a first part. The hypothesis ∀ i, 0 < parts i makes every part positive.",
+      "nonvacuity": "The constant part of value one on Fin 1 satisfies both part assumptions, as does the all-ones list at every positive length.",
+      "quantifiers": "The length and part sequence are universally quantified before the existential exponent, period and pieces.",
+      "scope_and_credit": "The domain comes from Section 2 of Anzis, Chen, Gao, Kim, Li and Patrias and includes every positive shape in Conjecture 5.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero gives one, a negative index gives zero and positive index t selects coordinate t−1. The generic out-of-range zero for t>m is unreachable in these matrices.",
+      "clause": "jacobi-trudi-specialization",
+      "conclusion": "The determinant of the specialized entries equals the image of s_lambda by the complete homogeneous identity of Theorem 2.2.",
+      "definitions": "Under zero-based i and j the one-based shifts in (i+1) and (j+1) cancel. The signed index is the i-th part minus i plus j.",
+      "dependencies": "Theorem 2.2 supplies the identity and coefficient conventions. Algebra specialization preserves the determinant polynomial.",
+      "hypotheses": "The parts are weakly decreasing and the index is at most the first part plus r minus one. Row one and column r attain that bound.",
+      "nonvacuity": "For a one-row shape the determinant is the single sampled coordinate indexed by that part.",
+      "quantifiers": "Every pair of row and column indices is evaluated using the same assignment of the positive generator coordinates.",
+      "scope_and_credit": "The Jacobi–Trudi identity used by the authors applies to every admitted shape, and Mathlib evaluates the specified finite matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same counting definition applies at order two. The specialized values for zero and negative indices are fixed constants outside the free tuple.",
+      "clause": "sample-space-and-count",
+      "conclusion": "The count divided by q^m gives the probability. Adding unused coordinates multiplies the count and sample-space size by the same factor.",
+      "definitions": "The sample space is Fin m → F. Its cardinality is q^m and zeroCount filters it by a zero specialized determinant.",
+      "dependencies": "The specialization after Theorem 2.2 assigns independent complete homogeneous generators. The finite product count and Finset.filter implement that model.",
+      "hypotheses": "Field and Fintype give the field sample space. The bound m covers every positive index in the determinant, and constant entries consume no coordinates.",
+      "nonvacuity": "The all-zero tuple gives a strictly lower triangular matrix because all parts are positive. The vanishing event therefore contains at least that tuple.",
+      "quantifiers": "Each of the m coordinates ranges independently over every field element. Each tuple therefore has the same weight.",
+      "scope_and_credit": "The sample-space identification comes from Section 2, with the explicit number of coordinates computed from the authors’ matrix indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The period and exponent may be one. The source places no minimality or uniqueness condition on these witnesses.",
+      "clause": "uniform-witnesses",
+      "conclusion": "One positive exponent, one positive modulus and one family of integer polynomials cover all finite field orders for the chosen partition.",
+      "definitions": "The natural numbers k and period have explicit positivity conditions and the single piece family has type Fin period → Polynomial ℤ.",
+      "dependencies": "Page 14 requires a positive exponent, and the definition at the foot of page 13 gives the positive modulus and integer coefficients.",
+      "hypotheses": "The choices may depend on the partition. They must then work throughout the family of finite fields.",
+      "nonvacuity": "The witness parameter types admit period one, exponent one and constant pieces. The conjecture asks whether a choice satisfies the equality at every field.",
+      "quantifiers": "For each admitted partition the target chooses the exponent, period and all pieces before quantifying over every finite field.",
+      "scope_and_credit": "These are the general quantifiers of Conjecture 5.8. Proposition 5.6 and Remark 5.7 give formulas for specified shapes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Period one selects residue zero. The piecewise function also covers negative integers, and the probability equality is imposed at field orders.",
+      "clause": "residue-class-pieces",
+      "conclusion": "Evaluating the selected piece at the integer cast of q gives the numerator required by the quasipolynomial definition.",
+      "definitions": "Nat.mod_lt puts q % period in Fin period. For every integer input the canonical residue selects its piece and hence defines the quasipolynomial.",
+      "dependencies": "Euclidean division by the positive period selects the representative. Polynomial evaluation supplies the value in the integers.",
+      "hypotheses": "The modulus is positive and all coefficients are integers, so evaluating each piece at an integer gives an integer.",
+      "nonvacuity": "Every positive period has a residue zero and all field orders have a unique remainder in the residue range.",
+      "quantifiers": "The chosen family contains one piece for every residue, and each field order selects its own representative.",
+      "scope_and_credit": "The piecewise construction is exactly the integer-coefficient definition at the foot of page 13 of arXiv:1611.00216v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every prime-power order is included, beginning with order two. The equality holds pointwise in the conjecture and both denominators are positive.",
+      "clause": "probability-identity",
+      "conclusion": "Multiplication by q^(m+k) gives C times q^k equal to the selected piece value times q^m. Division by that positive factor gives the probability equality.",
+      "definitions": "Write C for zeroCount and m for the maximum positive generator index. The two rational expressions are C/q^m and the selected polynomial value divided by q^k.",
+      "dependencies": "The equivalence uses finite field existence and uniqueness, the Jacobi–Trudi count and injective integer casting when clearing denominators.",
+      "hypotheses": "Every finite field has prime-power order at least two and every prime power occurs. Field isomorphisms transport assignments, constants and determinant zeros.",
+      "nonvacuity": "The cardinality of the field and total tuple count are positive. The equality imposes an exact value even over the smallest field.",
+      "quantifiers": "After the witnesses are fixed, the integer equality is required for every F with Field and Fintype instances, with q its cardinality.",
+      "scope_and_credit": "The target states the affirmative equality of Conjecture 5.8. Theorem 5.5 gives a general asymptotic and the staircase joint count concerns Conjecture 8.7.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ba947d8f94b99a4be3f0bea52999b18720e439a35da00bd8c409eddc9550a0a2",
+  "repository": "lean4human/L4H-20261209-175027-1C17-AnzisSchurVanishingQuasipolynomial58",
+  "reviewer_operation": "site-review-8YkTwZ3FzbbHGtiMVRSulGbmfRmG-Z9GNHe79ZQSfEg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source spans the partition convention in Section 2, Theorem 2.2 and the random specialization on page 4, the integer-coefficient quasipolynomial definition at the foot of page 13, and Conjecture 5.8 on page 14. The frozen README gives the partition, coefficient and sample-space definitions, fixes the witness and field quantifier order, and states the exact probability formula. The six Lean mappings account for the same sampling, quantification and residue selection. Cross-multiplication uses a positive power of the finite field order and is reversible. The paper credits the general conjecture and the shape-specific results to its six authors within their stated scopes.",
+  "source_digest": "091c0a1db51551f02e2b8858e94b9c12ee2e7911273d529a92d4cbdcb09a0c19",
+  "target_id": "proposition"
+}
