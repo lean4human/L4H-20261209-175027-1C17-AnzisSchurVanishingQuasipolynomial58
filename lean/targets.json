@@ -24,6 +24,30 @@
           "value": "该猜想询问，固定分拆形状后，有限多个整数系数多项式能否描述所有有限域上的精确零值概率。第 5.3 节的例子表明，有限域的大小在某个周期下的余数可能影响公式。"
         }
       },
+      "review": {
+        "boundary_cases": "Length one and tied parts are admitted. Index zero specializes to one and each negative index to zero. Period one has one piece. Every finite field has order at least two, so the denominator stays positive.",
+        "correspondence": {
+          "conclusion": "For each partition, a single positive exponent and positive modulus with one integer polynomial per residue class give the stated probability at every finite field order.",
+          "correspondence": "The specialized determinant gives a count C among q^m assignments. Multiplying the probability equality by q^(m+k) gives the Lean integer equality. Division by the same positive factor recovers the probability equality.",
+          "definitions": "Section 2 on pages 3–4 defines the partition and Jacobi–Trudi specialization. The final paragraph of page 13 requires integer polynomial pieces for a positive modulus and defines their values on all integers.",
+          "hypotheses": "The part sequence is nonempty, positive and weakly decreasing. The field is finite. The complete homogeneous generators in range receive independent uniform values.",
+          "reviewer": "site-review-8YkTwZ3FzbbHGtiMVRSulGbmfRmG-Z9GNHe79ZQSfEg",
+          "scope": "The target states the affirmative content of Conjecture 5.8 for all partitions in the paper’s domain. Theorem 5.5 gives an asymptotic and Section 5.3 gives exact formulas for specified shapes.",
+          "source_statement": "Conjecture 5.8 in Section 5.3 on printed and PDF page 14 of arXiv:1611.00216v1 asks for a quasipolynomial numerator divided by a positive power of the field order for a fixed partition."
+        },
+        "dependencies": "The formulation uses the Jacobi–Trudi identity and random specialization in Section 2, the prime-power classification of finite field orders, and Mathlib definitions of determinants, finite counts and polynomial evaluation.",
+        "domains": "Positive parts are natural numbers indexed by Fin r. Entry indices and polynomial coefficients are integers. Finite fields range over arbitrary characteristic and positive extension degree. A field isomorphism transports every assignment and its determinant.",
+        "evidence": {
+          "audit_sha256": "cdde270a1c4229e3578ebe6798d25e51b107764ab1e127237e47ab51904b5a87",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ba947d8f94b99a4be3f0bea52999b18720e439a35da00bd8c409eddc9550a0a2"
+        },
+        "nonvacuity": "The partition (1) over the field of two elements is an admitted instance. The tuple space contains the all-zero assignment and the equality prescribes an exact probability.",
+        "preparer": "site-publication-c86929b479a95701528493d54831979e7fada07d",
+        "reviewer": "site-review-8YkTwZ3FzbbHGtiMVRSulGbmfRmG-Z9GNHe79ZQSfEg",
+        "source_sha256": "091c0a1db51551f02e2b8858e94b9c12ee2e7911273d529a92d4cbdcb09a0c19",
+        "target_digest": "8c0ce1e310938bbe01f1f568e2ed28083006a064c721743486daea926dbc49b5"
+      },
       "source": {
         "authors": [
           "Ben Anzis",
@@ -39,7 +63,7 @@
         "revision": "c86929b479a95701528493d54831979e7fada07d",
         "sha256": "091c0a1db51551f02e2b8858e94b9c12ee2e7911273d529a92d4cbdcb09a0c19"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8c0ce1e310938bbe01f1f568e2ed28083006a064c721743486daea926dbc49b5"
     }
   }
